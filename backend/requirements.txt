@@ -7,11 +7,14 @@ python-multipart==0.0.6
 pydantic==2.5.0
 pydantic-settings==2.1.0
 
-# OCR dependencies
-paddleocr==2.7.3
-paddlepaddle==2.5.2
+# OpenAI SDK (for Novita AI and OpenAI)
+openai>=1.0.0
 
-# ERNIE SDK (Baidu AI)
+# OCR dependencies (legacy Baidu support)
+paddleocr==2.7.3
+paddlepaddle==3.0.0
+
+# ERNIE SDK (legacy Baidu AI)
 erniebot==0.4.0
 
 # Testing dependencies

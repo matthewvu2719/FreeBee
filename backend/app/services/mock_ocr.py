@@ -12,7 +12,11 @@ class MockOCRService:
     def __init__(self):
         self.processing_results = {}
     
-    def process_image(self, image_data: bytes, filename: str) -> OCRResult:
+    async def extract_text(self, file_data: bytes, filename: str) -> OCRResult:
+        """Extract text from file (backwards compatibility)"""
+        return await self.process_image(file_data, filename)
+    
+    async def process_image(self, image_data: bytes, filename: str) -> OCRResult:
         """
         Mock image processing that returns simulated OCR results
         """
@@ -107,12 +111,12 @@ class MockOCRService:
         self.processing_results[document_id] = result
         return result
     
-    def process_pdf(self, pdf_data: bytes, filename: str) -> OCRResult:
+    async def process_pdf(self, pdf_data: bytes, filename: str) -> OCRResult:
         """
         Mock PDF processing
         """
         # For now, treat PDFs similar to images
-        return self.process_image(pdf_data, filename)
+        return await self.process_image(pdf_data, filename)
     
     def get_processing_result(self, document_id: str) -> OCRResult:
         """

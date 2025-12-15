@@ -1,6 +1,10 @@
-# Gator Time Project .gitignore
+# Freebee Project .gitignore
+
+# Kiro IDE configuration and workspace files
+.kiro/
 
 # Environment variables
+# Note: .env.example should be committed as a template
 .env
 .env.local
 .env.development.local
@@ -229,10 +233,8 @@ ios/
 .flipper/
 
 # Docker
+# Note: Docker files should be committed
 .docker/
-Dockerfile*
-docker-compose*.yml
-.dockerignore
 
 # Application specific
 data/
@@ -261,3 +263,9 @@ storage/
 # Local configuration overrides
 config.local.*
 settings.local.*
+
+# Documentation files
+*.md
+
+# Scripts
+scripts/
