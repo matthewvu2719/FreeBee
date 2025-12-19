@@ -10,6 +10,8 @@ services:
     volumes:
       - ./backend:/app
       - /app/__pycache__
+    env_file:
+      - ./backend/.env
     environment:
       - DEBUG=True
       - LOG_LEVEL=DEBUG

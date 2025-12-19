@@ -3,7 +3,7 @@ Timetable Router for schedule management
 """
 from fastapi import APIRouter, HTTPException, status
 from typing import List
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from ..models.timeblock import TimeBlock, TimeBlockCreate, TimeBlockUpdate
 from ..models.freetime import FreeTimeSlot
@@ -131,6 +131,8 @@ async def get_free_time_slots(start_date: str = None, end_date: str = None, min_
             detail=f"Invalid date format: {str(e)}"
         )
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to calculate free time slots: {str(e)}"

@@ -3,10 +3,18 @@ FROM python:3.11-slim
 # Set working directory
 WORKDIR /app
 
-# Install minimal system dependencies
+# Install system dependencies for PaddleOCR
 RUN apt-get update && apt-get install -y \
     wget \
     curl \
+    libgomp1 \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
+    libgl1 \
+    libglvnd-dev \
+    libgcc-s1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements first for better caching

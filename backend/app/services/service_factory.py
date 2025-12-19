@@ -11,8 +11,6 @@ from .mock_ernie import MockERNIEService
 # Import real services
 from .novita_ocr_service import NovitaOCRService
 from .novita_ernie_service import NovitaERNIEService
-from .paddleocr_service import PaddleOCRService  # Legacy Baidu support
-from .ernie_service import ERNIEService  # Legacy Baidu support
 
 
 class ServiceFactory:
@@ -26,7 +24,7 @@ class ServiceFactory:
         self._ocr_service = None
         self._ernie_service = None
     
-    def get_ocr_service(self) -> Union[MockOCRService, NovitaOCRService, PaddleOCRService]:
+    def get_ocr_service(self) -> Union[MockOCRService, NovitaOCRService]:
         """
         Get OCR service instance (mock or real)
         
@@ -38,17 +36,13 @@ class ServiceFactory:
                 # Use Novita AI (OpenAI-compatible, much simpler!)
                 print("🚀 Using Novita AI PaddleOCR service (OpenAI-compatible)")
                 self._ocr_service = NovitaOCRService()
-            elif self.service_mode == "baidu":
-                # Legacy Baidu support
-                print("🚀 Using Baidu PaddleOCR service (legacy)")
-                self._ocr_service = PaddleOCRService()
             else:
                 print("🔧 Using MOCK OCR service (set SERVICE_MODE=real for production)")
                 self._ocr_service = MockOCRService()
         
         return self._ocr_service
     
-    def get_ernie_service(self) -> Union[MockERNIEService, NovitaERNIEService, ERNIEService]:
+    def get_ernie_service(self) -> Union[MockERNIEService, NovitaERNIEService]:
         """
         Get ERNIE service instance (mock or real)
         
@@ -60,10 +54,6 @@ class ServiceFactory:
                 # Use Novita AI ERNIE (OpenAI-compatible, much simpler!)
                 print("🚀 Using Novita AI ERNIE service (OpenAI-compatible)")
                 self._ernie_service = NovitaERNIEService()
-            elif self.service_mode == "baidu":
-                # Legacy Baidu support
-                print("🚀 Using Baidu ERNIE service (legacy)")
-                self._ernie_service = ERNIEService()
             else:
                 print("🔧 Using MOCK ERNIE service (set SERVICE_MODE=real for production)")
                 self._ernie_service = MockERNIEService()
